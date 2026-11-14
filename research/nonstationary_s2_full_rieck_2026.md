@@ -1,0 +1,33 @@
+# Follow-up: nonstationary atlas scale systems and full Rieck cohort (14 November 2026)
+
+This is an **application-level cross-reference** to the mathematically developed article and experimental benchmark in the companion research repository. It supplements rather than replaces the existing HIG image-topology interpretation.
+
+## Main theoretical advance
+
+For a declared incidence matrix A and invertible scale-dependent matrices L_s and R_s, the two-term chain complexes with d_s = L_s A R_s have exact ascending chain maps (L_{s+1} L_s^{-1}, R_{s+1}^{-1} R_s) and inverse descending chain maps. Every admissible path between fixed levels gives the same chain isomorphism by telescoping. Choosing L_s and R_s as positive diagonal functions of shortest-distance atlas-masked correlation energies makes the maps scale- and participant-dependent.
+
+**Limitation:** This is a weighted, nonstationary *gauge-transported* chain system. Its homology is constant up to isomorphism, so no changes in Betti numbers follow. It is not equivalent to HIG homology of the pixel/voxel layout of a correlation matrix. A strictly binary hypergraph-incidence category may require a separate verification of permissible coefficients.
+
+See the formal [theory section](https://github.com/volumetrica/alternating-hypergraph-scales-amai/blob/research/atlas-geometric-tsf-s2-20261113/sections/nonstationary_atlas_s2.tex) and [full manuscript](https://github.com/volumetrica/alternating-hypergraph-scales-amai/blob/research/atlas-geometric-tsf-s2-20261113/manuscript/atlas_geometric_s2_draft.tex) in the linked (private) repository.
+
+## Full-cohort benchmark, first exploratory run
+
+A GitHub Actions run on the 144-participant / 432-matrix public Rieck Schaefer-100 dataset finished successfully on 2026-11-14: [execution and aggregated output](https://github.com/volumetrica/alternating-hypergraph-scales-amai/actions/runs/43635415554). The response to classify was three *task conditions* (0/1/2-back), not a clinical diagnosis.
+
+Using participant-grouped nested 5x3 CV (two outer repetitions) and ridge classification, mean balanced accuracies were:
+
+| Feature set | BACC |
+| --- | ---: |
+| Global mean/RMS | 0.358662 |
+| Anatomical-distance shells | 0.448235 |
+| Global + shells | 0.447085 |
+| Geometry-weight transport summaries | 0.361494 |
+| Degree-preserving randomized anatomical shells | 0.334360 |
+
+This does not constitute a statistically significant advantage, a broad randomization null distribution, or clinical performance evidence. The frozen anatomy, ROI mapping, basic data QC and grouped splits are documented in the companion runner. The outcome reports task classification only, and does not imply that these descriptors improve HIG classification.
+
+## Next discriminating experiments
+
+Compare HIG matrix-image descriptors against atlas shell descriptors and mixed HIG+shell features under **identical participant-grouped splits** and training-only preprocessing. Explicitly test ROI-order sensitivity for HIG matrix-image topology and invariance under simultaneous row/column atlas permutations for graph-based shell descriptors. Use multiple anatomy randomizations and independent cohorts before claims of added predictive value.
+
+**No raw participant matrices or clinical identifiers have been committed to either research repository.**
