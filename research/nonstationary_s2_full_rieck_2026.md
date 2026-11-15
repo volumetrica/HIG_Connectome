@@ -47,3 +47,20 @@ The [canonical spectral model](https://github.com/volumetrica/alternating-hyperg
 The [full-cohort Rieck grouped evaluation](https://github.com/volumetrica/alternating-hypergraph-scales-amai/actions/runs/43707176430) found mean out-of-fold task-state BACC 0.342593 for Betti alone, 0.388889 for normalized energy fractions and 0.447917 for full anatomical shells. Adding Betti to the full shells decreased BACC to 0.435185 (paired -0.012731, exploratory conditional interval [-0.039352, 0.013918]). The negative incremental finding is documented in the [research report](https://github.com/volumetrica/alternating-hypergraph-scales-amai/blob/research/atlas-geometric-tsf-s2-20261113/experiments/atlas_geometric_s2_extension/SPECTRAL_BETTI_RESULTS.md). These are **not HIG matrix-image homology measurements**, nor clinical-label classification results.
 
 Next HIG-specific validation should compare HIG incidence-image descriptors, anatomy-shell features and their combination on identical grouped folds. No such HIG + spectral Betti real-data run is claimed here.
+
+## 15 November: direct functional H0/H1 (distinct from HIG image homology)
+
+The companion project has now defined **direct signed functional-connectome flag complexes** from each 100x100 correlation matrix, separately thresholding positive and negative connections at fixed strengths 0.35, 0.50 and 0.65. Vertices represent atlas ROIs; edges represent significant *by predeclared magnitude threshold*, not a hypothesis-test significance claim; triangles are filled as 2-simplices. Ordinary H0 and H1 over F2 are computed on those clique-complex 2-skeleta. These topological invariants are **of the functional graph**, not the HIG image resulting from pixel-level matrix embedding and not of the anatomical atlas contact graph.
+
+[Successful full 144-subject/432-matrix grouped experiment](https://github.com/volumetrica/alternating-hypergraph-scales-amai/actions/runs/43740567282):
+- anatomical shells alone: pooled out-of-fold BACC **0.447917**;
+- direct signed functional Betti alone: **0.349537**;
+- anatomical shells plus direct Betti: **0.466435**;
+- anatomical shells plus nonhomological graph counts: **0.456019**;
+- shells plus graph counts plus Betti: **0.461806**.
+
+The paired shells+Betti minus shells delta is **+0.018519** (participant-cluster conditional interval [-0.016204, 0.052083]). Incremental Betti beyond shells and combinatorial counts is **+0.005787** (interval [-0.017361, 0.028935]). Both intervals include zero. Thus **the observed improvement is not confirmatory**, and no intrinsic contribution of HIG image homology has been measured.
+
+The source code, predeclared thresholds, synthetic topological checks, and [research report](https://github.com/volumetrica/alternating-hypergraph-scales-amai/blob/research/atlas-geometric-tsf-s2-20261113/experiments/atlas_geometric_s2_extension/FUNCTIONAL_FLAG_RESULTS.md) are available in the companion private repository.
+
+The next scientifically discriminating experiment should compare HIG image homology, direct graph flag homology, and atlas-geometric shells with identical participant-grouped data splits and controls. Care is needed: ROI permutation is a simplicial relabeling for graph homology, but changing the matrix image layout can change HIG image homology.
